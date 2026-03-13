@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>职能沟通翻译助手</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 24px; max-width: 980px; }
+    textarea { width: 100%; min-height: 160px; }
+    pre { white-space: pre-wrap; border: 1px solid #ddd; padding: 12px; min-height: 200px; }
+    .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    button { padding: 8px 12px; }
+    select { padding: 6px; }
+    .muted { color: #666; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>职能沟通翻译助手</h1>
+  <div class="row">
+    <label>
+      翻译方向：
+      <select id="direction">
+        <option value="pm_to_eng">产品 → 开发</option>
+        <option value="eng_to_pm">开发 → 产品</option>
+      </select>
+    </label>
+    <button id="run">开始翻译（流式）</button>
+    <button id="clear">清空</button>
+  </div>
+  <p class="muted">提示：未配置 API Key 时会自动进入 Mock 模式，便于演示流式输出。</p>
+
+  <h3>输入</h3>
+  <textarea id="input" placeholder="输入产品需求或技术说明..."></textarea>
+
+  <h3>输出</h3>
+  <pre id="output"></pre>
+
+  <script src="app.js"></script>
+</body>
+</html>
